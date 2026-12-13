@@ -118,7 +118,9 @@ Our SNN is about 2.7 points below the paper's networks of similar size. The main
 - The neuromorphic estimate counts arithmetic only. It ignores memory access, routing and static power, so real chips would use more.
 - The TEBN vs. plain batch-norm ablation is implemented in the notebook but was not run (`RUN_TEBN_COMPARISON = False`).
 
-## Repository layout
+The SNN comes within 1.8 points of the CNN. On a GPU it costs about 4x more, because every layer runs once per time step and the GPU can't skip neurons that don't spike. With only about 8.5% of neurons firing, the operation-count estimate says it would use about 8.6x less energy on neuromorphic hardware.
+
+## Repo layout
 
 ```
 notebooks/snn_vs_ann_tebn.ipynb   the full experiment: data, models, training, measurements, plots
@@ -144,12 +146,10 @@ The whole experiment is one notebook. A full run on a Tesla T4 takes a little ov
 
 Requires Python 3.10 or newer. Install a matching `torch` / `torchvision` pair for your OS, GPU and driver from the [official PyTorch selector](https://pytorch.org/get-started/locally/) into the same environment the Jupyter kernel uses, then the other packages:
 
-```bash
-git clone https://github.com/LittleSA1GON/Neuromorphic-SNN-Experiment.git
-cd Neuromorphic-SNN-Experiment
+```powershell
 python -m venv .venv
-source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
-# install torch + torchvision from the PyTorch selector first
+.venv\Scripts\Activate.ps1
+# Install the compatible PyTorch pair from the official selector first.
 python -m pip install -r requirements.txt
 ```
 
@@ -162,8 +162,10 @@ Optional settings are read from environment variables when the notebook starts:
 | `SNN_NUM_WORKERS` | `0` on Windows, `2` elsewhere | DataLoader workers |
 | `SNN_QUICK_RUN` | `0` | `1` runs the small two-epoch check |
 
-```bash
-export SNN_DEVICE=cuda:0 SNN_QUICK_RUN=1      # PowerShell: $env:SNN_DEVICE = "cuda:0"; $env:SNN_QUICK_RUN = "1"
+```powershell
+$env:SNN_DEVICE = "cuda:0"
+$env:SNN_BATCH_SIZE = "64"
+$env:SNN_QUICK_RUN = "1"
 jupyter notebook notebooks/snn_vs_ann_tebn.ipynb
 ```
 
@@ -183,11 +185,15 @@ The firing-rate and TEBN-scale plots are shown inline in the notebook.
 
 ### Tests
 
-```bash
+```powershell
 python -m unittest discover -s tests -p test_local_gpu.py -v
 ```
 
 These check the notebook's device-selection logic (CPU fallback, explicit GPU index, error messages) without training or downloading data.
+
+Marcus's speaker notes for slides 2, 3, 4 part 1, 5, 6 and 10 are in [PDF](docs/speaker_notes.pdf) and [editable text](docs/speaker_notes.txt).
+
+CIFAR-10 downloads automatically the first time you run it. Results and plots are saved to `outputs/` (on Kaggle, download them from the Output tab and put them in `outputs/`).
 
 ## Team contributions
 
