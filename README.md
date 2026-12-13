@@ -78,7 +78,6 @@ Both models use the same settings, set in the configuration cell of the notebook
 ## Results
 
 Kaggle, Tesla T4, PyTorch 2.11, 30 epochs, batch 128, $T = 4$.
-
 | Metric | CNN (ANN) | SNN (TEBN) | SNN / CNN |
 |---|---|---|---|
 | Best test accuracy | 91.78% | 89.98% | 0.98x |
@@ -90,6 +89,7 @@ Kaggle, Tesla T4, PyTorch 2.11, 30 epochs, batch 128, $T = 4$.
 | Measured GPU energy / image | 9.52 mJ | 40.01 mJ | 4.20x |
 | Est. neuromorphic energy / image | 707.6 µJ | 81.9 µJ | 0.12x |
 | Average firing rate | - | 8.53% | - |
+
 
 ### Comparison with the paper
 
